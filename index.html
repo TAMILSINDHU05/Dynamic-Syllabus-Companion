@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Syllabus Companion</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PHRleHQgeT0iMTQiIGZvbnQtc2l6ZT0iMTYiPkDQoPC90ZXh0Pjwvc3ZnPg==">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Login Page */
+        .login-page {
+            display: flex;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+        }
+
+        .login-left {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-left h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .login-left p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .features {
+            list-style: none;
+        }
+
+        .features li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .features li::before {
+            content: "✓";
+            color: #4ade80;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .login-right {
+            padding: 50px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-form h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: none;
+            min-height: 100vh;
+            background: #f8fafc;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h1 {
+            color: #667eea;
+            font-size: 1.5rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info span {
+            color: #555;
+        }
+
+        .logout-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #dc2626;
+        }
+
+        .main-content {
+            padding: 40px 0;
+        }
+
+        .welcome-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .welcome-section h2 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .welcome-section p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            opacity: 0.9;
+        }
+
+        .sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .section h3 {
+            color: #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h3::before {
+            content: "📚";
+        }
+
+        /* Upload Section */
+        .upload-area {
+            border: 2px dashed #667eea;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .upload-area:hover {
+            background: #f8fafc;
+            border-color: #764ba2;
+        }
+
+        .upload-area.dragover {
+            background: #e0e7ff;
+            border-color: #667eea;
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .upload-text {
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .upload-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .file-info {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .analyze-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .analyze-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .analysis-result {
+            background: #f0f9ff;
+            border: 1px solid #0ea5e9;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        /* History Section */
+        .history-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .history-item {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-left: 4px solid #667eea;
+        }
+
+        .history-item:hover {
+            background: #e2e8f0;
+            transform: translateX(5px);
+        }
+
+        .history-item h4 {
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .history-item p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Goals Section */
+        .goals-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .goals-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #e1e5e9;
+            border-radius: 6px;
+        }
+
+        .add-goal-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .goals-list {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .goal-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background: #f8fafc;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+
+        .goal-item.completed {
+            background: #dcfce7;
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+
+        .goal-checkbox {
+            width: 18px;
+            height: 18px;
+        }
+
+        .goal-text {
+            flex: 1;
+        }
+
+        .delete-goal {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .progress-bar {
+            background: #e1e5e9;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .progress-text {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Resources Section */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .resource-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .resource-card h4 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .resource-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .resource-type {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e1e5e9;
+            border-radius: 6px;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .login-container {
+                flex-direction: column;
+            }
+
+            .sections {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Empty States */
+        .empty-state {
+            text-align: center;
+            color: #666;
+            padding: 40px 20px;
+        }
+
+        .empty-state h4 {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-page">
+        <div class="login-container">
+            <div class="login-left">
+                <h1>Dynamic Syllabus Companion</h1>
+                <p>Your AI-powered learning assistant for academic success</p>
+                <ul class="features">
+                    <li>AI syllabus analysis and summarization</li>
+                    <li>Weekly goal tracking with progress monitoring</li>
+                    <li>Curated learning resources</li>
+                    <li>Personalized study recommendations</li>
+                </ul>
+            </div>
+            <div class="login-right">
+                <form class="login-form" id="loginForm">
+                    <h2>Welcome Back</h2>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="login-btn">Sign In</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="dashboard">
+        <nav class="navbar">
+            <div class="container">
+                <h1>📚 Syllabus Companion</h1>
+                <div class="user-info">
+                    <span id="userEmail">user@example.com</span>
+                    <button class="logout-btn" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="main-content">
+            <div class="container">
+                <div class="welcome-section fade-in">
+                    <h2>Welcome back, <span id="userName">Student</span>! 🎓</h2>
+                    <p>Track your academic progress and discover new learning resources.</p>
+                    <div class="stats">
+                        <div class="stat-card">
+                            <h3 id="syllabiCount">0</h3>
+                            <p>Syllabi Uploaded</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="goalsCompleted">0</h3>
+                            <p>Goals Completed</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="resourcesFound">0</h3>
+                            <p>Resources Found</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sections">
+                    <div class="section fade-in">
+                        <h3>Syllabus Upload & Analysis</h3>
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-icon">📄</div>
+                            <div class="upload-text">Drag & drop your syllabus here or click to browse</div>
+                            <button class="upload-btn">Choose File</button>
+                            <input type="file" id="fileInput" accept=".pdf,.doc,.docx" style="display: none;">
+                        </div>
+                        <div class="file-info" id="fileInfo">
+                            <h4>Selected File:</h4>
+                            <p id="fileName">No file selected</p>
+                            <p id="fileSize">Size: 0 KB</p>
+                        </div>
+                        <button class="analyze-btn" id="analyzeBtn" style="display: none;">Analyze Syllabus</button>
+                        <div class="analysis-result" id="analysisResult">
+                            <h4>📊 AI Analysis Complete</h4>
+                            <div id="analysisContent">
+                                <p><strong>Course:</strong> <span id="courseName">Sample Course</span></p>
+                                <p><strong>Topics:</strong> <span id="topicsCount">5</span> main topics identified</p>
+                                <p><strong>Assessment:</strong> <span id="assessmentType">Quizzes, Midterm, Final</span></p>
+                                <p><strong>Summary:</strong> <span id="courseSummary">This course covers fundamental concepts in the subject area with practical applications.</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section fade-in">
+                        <h3>Syllabus History</h3>
+                        <div class="history-list" id="historyList">
+                            <div class="empty-state">
+                                <h4>No syllabi uploaded yet</h4>
+                                <p>Upload your first syllabus to get started!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section fade-in">
+                        <h3>Weekly Goals Tracker</h3>
+                        <div class="goals-input">
+                            <input type="text" id="goalInput" placeholder="Enter your weekly goal...">
+                            <button class="add-goal-btn" id="addGoalBtn">Add Goal</button>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="progress-text" id="progressText">0% Complete (0/0 goals)</div>
+                        <div class="goals-list" id="goalsList">
+                            <div class="empty-state">
+                                <h4>No goals set yet</h4>
+                                <p>Add your first goal to start tracking progress!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section fade-in">
+                        <h3>Curated Resources</h3>
+                        <div class="search-box">
+                            <input type="text" id="searchInput" placeholder="Search resources...">
+                        </div>
+                        <div class="resources-grid" id="resourcesGrid">
+                            <div class="empty-state">
+                                <h4>No resources available</h4>
+                                <p>Upload a syllabus to get personalized learning resources!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const loginPage = document.getElementById('loginPage');
+        const dashboard = document.getElementById('dashboard');
+        const loginForm = document.getElementById('loginForm');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileInfo = document.getElementById('fileInfo');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const analysisResult = document.getElementById('analysisResult');
+        const historyList = document.getElementById('historyList');
+        const goalInput = document.getElementById('goalInput');
+        const addGoalBtn = document.getElementById('addGoalBtn');
+        const goalsList = document.getElementById('goalsList');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        const searchInput = document.getElementById('searchInput');
+        const resourcesGrid = document.getElementById('resourcesGrid');
+
+        // User data
+        let currentUser = null;
+        let syllabi = [];
+        let goals = [];
+        let resources = [];
+
+        // Sample resources data
+        const sampleResources = [
+            { title: "Introduction to Machine Learning", type: "Video", url: "https://youtube.com/watch?v=example1", description: "Comprehensive overview of ML concepts" },
+            { title: "Python for Data Science", type: "Tutorial", url: "https://example.com/tutorial", description: "Learn Python basics for data analysis" },
+            { title: "Advanced Algorithms Guide", type: "Article", url: "https://example.com/article", description: "Deep dive into complex algorithms" },
+            { title: "Web Development Bootcamp", type: "Course", url: "https://example.com/course", description: "Complete web development curriculum" },
+            { title: "Database Design Principles", type: "Video", url: "https://youtube.com/watch?v=example2", description: "Learn proper database design" },
+            { title: "JavaScript Fundamentals", type: "Tutorial", url: "https://example.com/js-tutorial", description: "Master JavaScript basics" }
+        ];
+
+        // Initialize app
+        function init() {
+            loadUserData();
+            setupEventListeners();
+            checkLoginStatus();
+        }
+
+        // Load user data from localStorage
+        function loadUserData() {
+            const user = localStorage.getItem('currentUser');
+            if (user) {
+                currentUser = JSON.parse(user);
+                syllabi = JSON.parse(localStorage.getItem(`syllabi_${currentUser.email}`) || '[]');
+                goals = JSON.parse(localStorage.getItem(`goals_${currentUser.email}`) || '[]');
+                resources = JSON.parse(localStorage.getItem(`resources_${currentUser.email}`) || '[]');
+            }
+        }
+
+        // Save user data to localStorage
+        function saveUserData() {
+            if (currentUser) {
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                localStorage.setItem(`syllabi_${currentUser.email}`, JSON.stringify(syllabi));
+                localStorage.setItem(`goals_${currentUser.email}`, JSON.stringify(goals));
+                localStorage.setItem(`resources_${currentUser.email}`, JSON.stringify(resources));
+            }
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Login
+            loginForm.addEventListener('submit', handleLogin);
+
+            // Logout
+            logoutBtn.addEventListener('click', handleLogout);
+
+            // File upload
+            uploadArea.addEventListener('click', () => fileInput.click());
+            uploadArea.addEventListener('dragover', handleDragOver);
+            uploadArea.addEventListener('drop', handleDrop);
+            fileInput.addEventListener('change', handleFileSelect);
+
+            // Analyze button
+            analyzeBtn.addEventListener('click', handleAnalyze);
+
+            // Goals
+            addGoalBtn.addEventListener('click', addGoal);
+            goalInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') addGoal();
+            });
+
+            // Search
+            searchInput.addEventListener('input', handleSearch);
+        }
+
+        // Check if user is logged in
+        function checkLoginStatus() {
+            if (currentUser) {
+                showDashboard();
+            } else {
+                showLogin();
+            }
+        }
+
+        // Handle login
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            // Simple validation (in real app, this would be server-side)
+            if (email && password) {
+                currentUser = { email, name: email.split('@')[0] };
+                loadUserData();
+                saveUserData();
+                showDashboard();
+            }
+        }
+
+        // Handle logout
+        function handleLogout() {
+            currentUser = null;
+            syllabi = [];
+            goals = [];
+            resources = [];
+            localStorage.removeItem('currentUser');
+            showLogin();
+        }
+
+        // Show login page
+        function showLogin() {
+            loginPage.style.display = 'flex';
+            dashboard.style.display = 'none';
+        }
+
+        // Show dashboard
+        function showDashboard() {
+            loginPage.style.display = 'none';
+            dashboard.style.display = 'block';
+            updateUI();
+        }
+
+        // Update UI elements
+        function updateUI() {
+            if (!currentUser) return;
+
+            document.getElementById('userEmail').textContent = currentUser.email;
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('syllabiCount').textContent = syllabi.length;
+            document.getElementById('goalsCompleted').textContent = goals.filter(g => g.completed).length;
+            document.getElementById('resourcesFound').textContent = resources.length;
+
+            renderHistory();
+            renderGoals();
+            renderResources();
+        }
+
+        // Handle file drag over
+        function handleDragOver(e) {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        }
+
+        // Handle file drop
+        function handleDrop(e) {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        }
+
+        // Handle file select
+        function handleFileSelect(e) {
+            const file = e.target.files[0];
+            if (file) {
+                handleFile(file);
+            }
+        }
+
+        // Handle file processing
+        function handleFile(file) {
+            const fileName = file.name;
+            const fileSize = (file.size / 1024).toFixed(1) + ' KB';
+
+            document.getElementById('fileName').textContent = fileName;
+            document.getElementById('fileSize').textContent = `Size: ${fileSize}`;
+            fileInfo.style.display = 'block';
+            analyzeBtn.style.display = 'block';
+        }
+
+        // Handle syllabus analysis
+        function handleAnalyze() {
+            // Simulate AI analysis
+            const courseName = "Advanced Computer Science";
+            const topicsCount = Math.floor(Math.random() * 10) + 5;
+            const assessmentType = "Quizzes, Midterm Exam, Final Project";
+            const courseSummary = "This comprehensive course covers advanced topics in computer science with hands-on projects and real-world applications.";
+
+            document.getElementById('courseName').textContent = courseName;
+            document.getElementById('topicsCount').textContent = topicsCount;
+            document.getElementById('assessmentType').textContent = assessmentType;
+            document.getElementById('courseSummary').textContent = courseSummary;
+
+            analysisResult.style.display = 'block';
+
+            // Add to history
+            const syllabus = {
+                name: courseName,
+                fileName: document.getElementById('fileName').textContent,
+                uploadDate: new Date().toLocaleDateString(),
+                topicsCount,
+                resourcesCount: Math.floor(Math.random() * 20) + 10
+            };
+            syllabi.push(syllabus);
+
+            // Generate resources
+            resources = [...sampleResources];
+
+            saveUserData();
+            updateUI();
+        }
+
+        // Render syllabus history
+        function renderHistory() {
+            historyList.innerHTML = '';
+            if (syllabi.length === 0) {
+                historyList.innerHTML = `
+                    <div class="empty-state">
+                        <h4>No syllabi uploaded yet</h4>
+                        <p>Upload your first syllabus to get started!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            syllabi.forEach((syllabus, index) => {
+                const item = document.createElement('div');
+                item.className = 'history-item';
+                item.innerHTML = `
+                    <h4>${syllabus.name}</h4>
+                    <p>Uploaded: ${syllabus.uploadDate} | Topics: ${syllabus.topicsCount} | Resources: ${syllabus.resourcesCount}</p>
+                `;
+                item.addEventListener('click', () => viewSyllabus(index));
+                historyList.appendChild(item);
+            });
+        }
+
+        // View syllabus details
+        function viewSyllabus(index) {
+            // In a real app, this would show detailed syllabus view
+            alert(`Viewing syllabus: ${syllabi[index].name}`);
+        }
+
+        // Add goal
+        function addGoal() {
+            const text = goalInput.value.trim();
+            if (text) {
+                goals.push({ text, completed: false, id: Date.now() });
+                goalInput.value = '';
+                saveUserData();
+                renderGoals();
+            }
+        }
+
+        // Render goals
+        function renderGoals() {
+            goalsList.innerHTML = '';
+            if (goals.length === 0) {
+                goalsList.innerHTML = `
+                    <div class="empty-state">
+                        <h4>No goals set yet</h4>
+                        <p>Add your first goal to start tracking progress!</p>
+                    </div>
+                `;
+                updateProgress();
+                return;
+            }
+
+            goals.forEach((goal, index) => {
+                const item = document.createElement('div');
+                item.className = `goal-item ${goal.completed ? 'completed' : ''}`;
+                item.innerHTML = `
+                    <input type="checkbox" class="goal-checkbox" ${goal.completed ? 'checked' : ''} data-index="${index}">
+                    <span class="goal-text">${goal.text}</span>
+                    <button class="delete-goal" data-index="${index}">Delete</button>
+                `;
+                goalsList.appendChild(item);
+            });
+
+            // Add event listeners
+            document.querySelectorAll('.goal-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', (e) => {
+                    const index = parseInt(e.target.dataset.index);
+                    goals[index].completed = e.target.checked;
+                    saveUserData();
+                    renderGoals();
+                });
+            });
+
+            document.querySelectorAll('.delete-goal').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const index = parseInt(e.target.dataset.index);
+                    goals.splice(index, 1);
+                    saveUserData();
+                    renderGoals();
+                });
+            });
+
+            updateProgress();
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const total = goals.length;
+            const completed = goals.filter(g => g.completed).length;
+            const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+            progressFill.style.width = `${percentage}%`;
+            progressText.textContent = `${percentage}% Complete (${completed}/${total} goals)`;
+        }
+
+        // Render resources
+        function renderResources() {
+            resourcesGrid.innerHTML = '';
+            if (resources.length === 0) {
+                resourcesGrid.innerHTML = `
+                    <div class="empty-state">
+                        <h4>No resources available</h4>
+                        <p>Upload a syllabus to get personalized learning resources!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            resources.forEach(resource => {
+                const card = document.createElement('div');
+                card.className = 'resource-card';
+                card.innerHTML = `
+                    <h4>${resource.title}</h4>
+                    <p>${resource.description}</p>
+                    <span class="resource-type">${resource.type}</span>
+                `;
+                card.addEventListener('click', () => window.open(resource.url, '_blank'));
+                resourcesGrid.appendChild(card);
+            });
+        }
+
+        // Handle search
+        function handleSearch() {
+            const query = searchInput.value.toLowerCase();
+            const filtered = resources.filter(resource =>
+                resource.title.toLowerCase().includes(query) ||
+                resource.description.toLowerCase().includes(query) ||
+                resource.type.toLowerCase().includes(query)
+            );
+            renderFilteredResources(filtered);
+        }
+
+        // Render filtered resources
+        function renderFilteredResources(filteredResources) {
+            resourcesGrid.innerHTML = '';
+            if (filteredResources.length === 0) {
+                resourcesGrid.innerHTML = `
+                    <div class="empty-state">
+                        <h4>No matching resources found</h4>
+                        <p>Try a different search term!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredResources.forEach(resource => {
+                const card = document.createElement('div');
+                card.className = 'resource-card';
+                card.innerHTML = `
+                    <h4>${resource.title}</h4>
+                    <p>${resource.description}</p>
+                    <span class="resource-type">${resource.type}</span>
+                `;
+                card.addEventListener('click', () => window.open(resource.url, '_blank'));
+                resourcesGrid.appendChild(card);
+            });
+        }
+
+        // Initialize the app
+        init();
+    </script>
+</body>
+</html>
